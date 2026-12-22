@@ -1,5 +1,5 @@
 /* =====================================================================
-   RAUNAK NOIR  v1.0.2  —  a modern, Vercel-inspired Obsidian theme
+   RAUNAK NOIR  v1.1.0  —  a modern, Vercel-inspired Obsidian theme
    Black + cloud white, one accent, rounded corners, small-caps headings.
 
    Fonts      Text & UI: Alan Sans · Code: JetBrains Mono
@@ -116,8 +116,8 @@ body {
   --modal-radius: var(--radius-xl);
   --popover-radius: var(--radius-l);
   --image-radius: var(--radius-l);
-  --list-indent: 1.9em;
-  --list-spacing: 0.2em;
+  --list-indent: 2em;
+  --list-spacing: 0.28em;
   --indentation-guide-width: 1px;
   --nav-item-size: 13.5px;
   --nav-item-weight: 500;
@@ -506,11 +506,99 @@ mark, .cm-highlight { border-radius: 4px; padding: 0.05em 0.3em; color: var(--te
   background: linear-gradient(90deg, transparent 0%, var(--interactive-accent) 50%, transparent 100%);
 }
 
-/* Lists: clean, single accent colour for bullets and numbers */
-.markdown-rendered ul > li::marker { color: var(--text-accent); }
-.markdown-rendered ol > li::marker { color: var(--text-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
-.markdown-source-view.mod-cm6 .HyperMD-list-line .cm-formatting-list { color: var(--text-accent) !important; }
-.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after { background-color: var(--text-accent); }
+/* Lists: each depth has its own colour and marker shape (cycles every four) */
+.markdown-rendered :is(ul, ol),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-1 {
+  --nc-bullet: var(--text-accent);
+  --nc-b-w: 6px; --nc-b-h: 6px; --nc-b-r: 50%;
+  --nc-b-bg: var(--nc-bullet);
+  --nc-b-ring: 0 0 transparent;
+  --nc-b-rot: 0deg;
+}
+.markdown-rendered :is(ul, ol) :is(ul, ol),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2 {
+  --nc-bullet: var(--h3-color);
+  --nc-b-w: 7px; --nc-b-h: 7px; --nc-b-r: 50%;
+  --nc-b-bg: transparent;
+  --nc-b-ring: inset 0 0 0 1.5px var(--nc-bullet);
+  --nc-b-rot: 0deg;
+}
+.markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-3 {
+  --nc-bullet: var(--h4-color);
+  --nc-b-w: 5.5px; --nc-b-h: 5.5px; --nc-b-r: 1.5px;
+  --nc-b-bg: var(--nc-bullet);
+  --nc-b-ring: 0 0 transparent;
+  --nc-b-rot: 45deg;
+}
+.markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-4 {
+  --nc-bullet: var(--h5-color);
+  --nc-b-w: 8px; --nc-b-h: 2px; --nc-b-r: 2px;
+  --nc-b-bg: var(--nc-bullet);
+  --nc-b-ring: 0 0 transparent;
+  --nc-b-rot: 0deg;
+}
+.markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-5 {
+  --nc-bullet: var(--text-accent);
+  --nc-b-w: 6px; --nc-b-h: 6px; --nc-b-r: 50%;
+  --nc-b-bg: var(--nc-bullet);
+  --nc-b-ring: 0 0 transparent;
+  --nc-b-rot: 0deg;
+}
+.markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-6 {
+  --nc-bullet: var(--h3-color);
+  --nc-b-w: 7px; --nc-b-h: 7px; --nc-b-r: 50%;
+  --nc-b-bg: transparent;
+  --nc-b-ring: inset 0 0 0 1.5px var(--nc-bullet);
+  --nc-b-rot: 0deg;
+}
+.markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-7 {
+  --nc-bullet: var(--h4-color);
+  --nc-b-w: 5.5px; --nc-b-h: 5.5px; --nc-b-r: 1.5px;
+  --nc-b-bg: var(--nc-bullet);
+  --nc-b-ring: 0 0 transparent;
+  --nc-b-rot: 45deg;
+}
+.markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol) :is(ul, ol),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-8 {
+  --nc-bullet: var(--h5-color);
+  --nc-b-w: 8px; --nc-b-h: 2px; --nc-b-r: 2px;
+  --nc-b-bg: var(--nc-bullet);
+  --nc-b-ring: 0 0 transparent;
+  --nc-b-rot: 0deg;
+}
+
+/* Markers: one shape engine for Reading view and Live Preview */
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after {
+  width: var(--nc-b-w);
+  height: var(--nc-b-h);
+  border-radius: var(--nc-b-r);
+  background-color: var(--nc-b-bg);
+  box-shadow: var(--nc-b-ring), 0 0 0 var(--nc-b-halo, 0px) color-mix(in srgb, var(--nc-bullet) 22%, transparent);
+  transform: rotate(var(--nc-b-rot));
+  transition: box-shadow var(--nc-fast) var(--nc-ease);
+}
+.markdown-rendered ul > li:not(:has(li:hover)):hover > .list-bullet,
+.markdown-source-view.mod-cm6 .HyperMD-list-line:hover .list-bullet { --nc-b-halo: 3px; }
+.markdown-rendered ul > li.is-collapsed > .list-bullet,
+.markdown-source-view.mod-cm6 .is-collapsed ~ .cm-formatting-list .list-bullet { --nc-b-halo: 4px; }
+
+/* Native markers (exports, numbered lists) follow the same depth colour */
+.markdown-rendered li::marker { color: var(--nc-bullet); }
+.markdown-rendered ol > li::marker { font-weight: 600; font-variant-numeric: tabular-nums; }
+.markdown-source-view.mod-cm6 .HyperMD-list-line .cm-formatting-list { color: var(--nc-bullet) !important; }
+.markdown-source-view.mod-cm6 .cm-formatting-list-ol { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Quieter text from the third level down */
+.markdown-rendered :is(ul, ol) :is(ul, ol) :is(ul, ol),
+.markdown-source-view.mod-cm6 :is(.HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, .HyperMD-list-line-8):not(.HyperMD-task-line) {
+  color: var(--text-muted);
+}
 
 /* Task checkboxes — six states, each with its own colour and icon */
 body {
